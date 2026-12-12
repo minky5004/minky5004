@@ -37,7 +37,7 @@
     - 상태를 **두 테이블 합산**(위치 무시 테이블 + 위치 포함 테이블)으로 설계 — 일반화와 안정화를 동시에 얻어 클리어 횟수 3회 → 17회로 개선
     - 스택: Java 17 · Gson · Python · gym-super-mario-bros · Docker
 
-- **[LLM_Study_Project](https://github.com/minky5004/LLM_Study_Project)** (2026.09 – 2026.10)
+- **[ai-study](https://github.com/minky5004/ai-study)** (2026.09 – 2026.10)
   작은 언어모델 밑바닥 구현 공부 기록. 직접 짠 토크나이저 · 모델 · 학습 루프 · 생성 — 한국어 일상 대화 11,823쌍 · 파라미터 500만 대화 모델
     - LLM 부품 5종(RMSNorm · RoPE · SwiGLU · SDPA · weight tying) **하나씩 교체 · 시드 3개 비교** — weight tying 으로 파라미터 526만 → 500만 · 검증 손실 1.687 → 1.658
     - 스택: Python · PyTorch · uv · matplotlib
