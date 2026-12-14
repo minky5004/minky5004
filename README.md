@@ -2,7 +2,7 @@
 
 > 어제보다 오늘 하나 더 돌아가게 만드는 사람
 
-📧 minky5004@gmail.com · 📍 충청남도 천안시
+📧 minky5004@gmail.com
 
 ---
 
@@ -14,12 +14,12 @@
     - 스택: Spring Boot · Spring Security · Spring Data JPA · Thymeleaf · PostgreSQL · Testcontainers
 
 - **[daily-log-bot](https://github.com/minky5004/daily-log-bot)** (2026.08 – Present)
-  study-log에 매일 자정 그날 커밋·PR을 TIL로 자동 게시 — study-log를 직접 채우는 짝 프로젝트. 프레임워크 없이 HttpClient+Jackson 직접 구현
-    - 매일 자정 GitHub 활동(커밋·PR)을 계정 전체에서 모아 Gemini로 요약하고, study-log에 자동 업로드까지 마치는 무인 파이프라인
+  study-log에 하루 한 번 전날 커밋·PR을 TIL로 자동 게시 — study-log를 직접 채우는 짝 프로젝트. 프레임워크 없이 HttpClient+Jackson 직접 구현
+    - 전날 GitHub 활동(커밋·PR)을 계정 전체에서 모아 Gemini로 요약하고, study-log에 자동 업로드까지 마치는 무인 파이프라인
     - 스택: Java 21 · HttpClient · Jackson · Gemini API
 
 - **[ai-cards-news](https://minky5004.github.io/ai-cards-news/)** (2026.07 – Present)
-  매일 밤 사람 손 없이 수집부터 발행까지 도는 AI 뉴스 카드 파이프라인. GitHub Pages 정적 배포 · 2026.07.28~09.02 스케줄 37회 중 33회 무인 완주
+  수집부터 발행까지 하루 한 편 자동으로 도는 AI 뉴스 카드 파이프라인. GitHub Pages 정적 배포 · 2026.07.28~12.13 139일 연속 발행(일부 수동 재실행 포함)
     - 뉴스 수집 → 본문 추출 → LLM 카피라이팅 → 카드 이미지 렌더링 → 정적 사이트 배포까지, 사람이 매일 고르던 큐레이션을 통째로 자동화
     - 스택: Gemini API · Playwright · Astro · GitHub Actions
 
@@ -27,6 +27,11 @@
   커밋마다 부모 커밋 대비 바뀐 메서드·호출만 칠한 Java 흐름도(Mermaid)를 쓰는 post-commit 훅. 앱 실행 없는 소스 정적 분석 · CI 연동
     - Spring Boot 는 Controller → Service → Repository · 그 밖의 리포는 main·리스너 진입점부터 따라간 호출 관계 — PostgreSQL 커밋별 스냅샷과 부모 커밋 비교로 추가·삭제·본문 변경만 칠한 그림
     - 스택: Java 21 · JavaParser · PostgreSQL(JDBC) · Testcontainers
+
+- **[steam-link-bridge](https://github.com/minky5004/steam-link-bridge)** (2026.12)
+  크롬에서 연 스팀 웹 페이지를 스팀 앱으로 넘기고 남은 탭을 정리하는 도구. 얇은 크롬 확장 + Java Native Messaging 호스트 · CI 연동
+    - 호스트가 스팀을 직접 띄우는 구조 — 크롬 확인창 없는 전환 · 기동 성공 응답을 받은 탭만 정리
+    - 스택: Java 21 · Jackson · Chrome Native Messaging · Manifest V3
 
 ---
 
@@ -39,20 +44,30 @@
 
 - **[ai-study](https://github.com/minky5004/ai-study)** (2026.09 – 2026.10)
   작은 언어모델 밑바닥 구현 공부 기록. 직접 짠 토크나이저 · 모델 · 학습 루프 · 생성 — 한국어 일상 대화 11,823쌍 · 파라미터 500만 대화 모델
-    - LLM 부품 5종(RMSNorm · RoPE · SwiGLU · SDPA · weight tying) **하나씩 교체 · 시드 3개 비교** — weight tying 으로 파라미터 526만 → 500만 · 검증 손실 1.687 → 1.658
+    - LLM 부품 4종(RMSNorm · RoPE · SwiGLU · SDPA) 교체 + weight tying 추가 · **한 번에 하나씩 · 시드 3개 비교** — weight tying 으로 파라미터 526만 → 500만 · 검증 손실 1.687 → 1.658
     - 스택: Python · PyTorch · uv · matplotlib
 
 ---
 
 ## Experience
 
-- **Team Project: 실시간 역경매 서비스** (2026.04 – 2026.05)
-  구매자가 물품을 등록하면 판매자들이 경쟁적으로 가격을 낮춰 입찰하는 역경매 플랫폼. 4인 팀.
-    - **Redisson 분산락** + `REQUIRES_NEW` 트랜잭션 분리로 동시 입찰 Race Condition 제어 및 커밋·락 해제 순서 보장
-    - **AWS EventBridge Scheduler + Lambda** 로 경매 생명주기(시작·종료) 자동화 — `@TransactionalEventListener(AFTER_COMMIT)` 으로 고아 스케줄 방지
-    - **Redis Pub/Sub → SSE** 실시간 알림 파이프라인 — 메인 서버·알림 서버 ECS 독립 배포 구조 설계
-    - **Elasticsearch + PostgreSQL Fallback** 이중 검색 아키텍처 설계 — ES 장애 시 자동 DB Fallback
-    - **Spring AI Tool Calling · pgvector RAG** 기반 AI 상담 챗봇 전체 설계·구현
+- **[실시간 역경매 서비스](https://github.com/GigaMak2/auction)** (2026.04 – 2026.05 · 4인 팀)
+  구매자가 물품을 등록하면 판매자들이 경쟁적으로 가격을 낮춰 입찰하는 역경매 플랫폼. 내 담당 — **AI 상담 챗봇 · 채팅 · 이미지 업로드 · 모니터링**
+    - **AI 상담 챗봇** — Spring AI Tool Calling 경매·입찰 조회 · 판매자 후기 pgvector RAG · SSE 토큰 스트리밍
+    - **대화 맥락 캐시** — 최근 20개 메시지 Redis 보관 · 캐시 미스 시 DB 조회 · TTL 24시간
+    - **리뷰 이미지 업로드** — 서버를 거치지 않는 S3 presigned URL 직접 업로드 · CloudFront 제공
+    - **모니터링** — Prometheus · Grafana 지표 수집 · 대시보드 · Grafana Cloud → Amazon Managed Prometheus 이전
+
+- **[공연 예매 서비스](https://github.com/spring-plus-MIT/ticketing-project)** (2026.03 · 5인 팀)
+  공연 검색부터 예매·결제까지 다루는 서비스. 내 담당 — **실시간 채팅 · 공연·회차 관리 · 만료 예약 취소**
+    - **실시간 채팅** — WebSocket(STOMP) · Redis Pub/Sub 메시지 전달 · 연결 단계 JWT 인증
+    - **공연·회차 관리** — 관리자 등록·수정·삭제 API
+    - **만료 예약 취소** — 결제 대기 시간이 지난 예약을 1분마다 취소하는 스케줄러
+
+- **[결제 시스템](https://github.com/ASAP-End1/payment-api-system)** (2026.02 · 팀 프로젝트)
+  포트원 결제를 붙인 커머스 백엔드. 내 담당 — **결제 확정 · 웹훅**
+    - **결제 확정** — 포트원 조회 금액과 주문 금액 대조 · 내부 처리 실패 시 결제를 취소하는 보상 트랜잭션
+    - **중복 처리 방지** — 결제 행 잠금 후 상태 확인 · 웹훅 ID 저장으로 같은 웹훅 무시
 
 ---
 
@@ -70,8 +85,6 @@
 ### Data & Infra
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-336791?style=flat-square&logo=postgresql&logoColor=white)
 ![Redis](https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white)
-![Redisson](https://img.shields.io/badge/Redisson-DC382D?style=flat-square&logo=redis&logoColor=white)
-![Elasticsearch](https://img.shields.io/badge/Elasticsearch-005571?style=flat-square&logo=elasticsearch&logoColor=white)
 ![Flyway](https://img.shields.io/badge/Flyway-CC0200?style=flat-square&logo=flyway&logoColor=white)
 
 ### AI / LLM
@@ -80,9 +93,6 @@
 ![pgvector](https://img.shields.io/badge/pgvector-336791?style=flat-square&logo=postgresql&logoColor=white)
 
 ### Cloud & DevOps
-![AWS Lambda](https://img.shields.io/badge/AWS_Lambda-FF9900?style=flat-square&logo=awslambda&logoColor=white)
-![Amazon ECS](https://img.shields.io/badge/Amazon_ECS-FF9900?style=flat-square&logo=amazonecs&logoColor=white)
-![AWS EventBridge](https://img.shields.io/badge/AWS_EventBridge-FF9900?style=flat-square&logo=amazonaws&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
 ![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
 ![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-222222?style=flat-square&logo=githubpages&logoColor=white)
